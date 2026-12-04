@@ -1,0 +1,36 @@
+type Producto {
+    id: ID!
+    nombre: String!
+    descripcion: String
+    precio: Float!
+    imagen: String
+    disponible: Boolean!
+}
+
+type Query {
+    productos: [Producto!]! @all
+    producto(id: ID! @eq): Producto @find
+}
+
+type Mutation {
+    crearProducto(
+        nombre: String!
+        descripcion: String
+        precio: Float!
+        imagen: String
+        disponible: Boolean!
+    ): Producto @create(model: "App\\Models\\Producto")
+
+    actualizarProducto(
+        id: ID!
+        nombre: String
+        descripcion: String
+        precio: Float
+        imagen: String
+        disponible: Boolean
+    ): Producto @update(model: "App\\Models\\Producto")
+
+    eliminarProducto(
+        id: ID! @eq
+    ): Producto @delete(model: "App\\Models\\Producto")
+}
